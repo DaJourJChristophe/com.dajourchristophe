@@ -19,6 +19,7 @@ const browsers = [
   ['webkit', webkit]
 ];
 const responsiveViewports = [
+  ['small-phone', { width: 320, height: 568 }],
   ['phone', { width: 390, height: 844 }],
   ['large-phone', { width: 430, height: 932 }],
   ['tablet', { width: 768, height: 1024 }],

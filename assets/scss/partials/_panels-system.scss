@@ -1,0 +1,236 @@
+// Detail panels in the 2026 visual system. Loaded last so it can retune the
+// older panel partials without rewriting them:
+// - flat paper surfaces, hairline rules instead of white cards and shadows
+// - condensed uppercase headings, the same voice as the hero name
+// - sentence-case labels, no numbering (none of these lists is a sequence)
+
+// Sheet
+.page .article {
+  background-color: var(--color-paper);
+  border-top: 1px solid var(--color-ink);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.article .section > .close {
+  background-color: var(--color-paper);
+  border-color: var(--color-line-strong);
+  box-shadow: none;
+}
+
+// Headings and labels
+.article .title {
+  font-size: clamp(3rem, 1.2rem + 6vw, 7rem);
+  font-weight: 900;
+  font-stretch: 62%;
+  font-variation-settings: 'wdth' 62;
+  line-height: .86;
+  letter-spacing: -.005em;
+  text-transform: uppercase;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+
+.article .title em,
+.article .serif {
+  font: inherit;
+}
+
+.article .eyebrow,
+.article .meta {
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.article .footer-note {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.article .lede {
+  max-width: 36rem;
+}
+
+// About
+.about-me .subtitle {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-stretch: 88%;
+  font-variation-settings: 'wdth' 88;
+  color: var(--color-ink);
+}
+
+.about-me .photo {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.about-me .quote p {
+  font-size: var(--text-2xl);
+  font-weight: 900;
+  font-stretch: 62%;
+  font-variation-settings: 'wdth' 62;
+  line-height: .95;
+  text-transform: uppercase;
+}
+
+.about-me .facts {
+  border-color: var(--color-line-strong);
+}
+
+.about-me .facts strong {
+  font-stretch: 80%;
+  font-variation-settings: 'wdth' 80;
+  white-space: nowrap;
+}
+
+// Services
+.services .service-list {
+  border-top-color: var(--color-line-strong);
+}
+
+.services .service {
+  border-bottom-color: var(--color-line-strong);
+}
+
+.services .service-toggle {
+  grid-template-columns: minmax(0, 1fr) 2.75rem;
+  grid-template-areas:
+    'name icon'
+    'desc icon';
+  gap: var(--space-2) var(--space-4);
+}
+
+.services .service-toggle .name {
+  font-size: clamp(1.875rem, 1rem + 2.8vw, 3.25rem);
+  font-weight: 900;
+  font-stretch: 62%;
+  font-variation-settings: 'wdth' 62;
+  line-height: .95;
+  letter-spacing: 0;
+}
+
+.services .service-detail {
+  padding-left: 0;
+}
+
+.services .cta-band {
+  border-radius: 0;
+}
+
+.services .cta-band p {
+  font-weight: 600;
+}
+
+// Case study
+.article .section.experience .case {
+  background-color: transparent;
+  border: 0;
+  border-top: 1px solid var(--color-line-strong);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.experience .case .visual figcaption {
+  color: var(--color-ink);
+  font-size: var(--text-xs);
+  letter-spacing: 0;
+  text-transform: none;
+  background-color: var(--color-paper);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.experience .case .copy {
+  padding-inline: 0;
+}
+
+.experience .case .name {
+  font-size: clamp(3rem, 1.5rem + 5vw, 6rem);
+  font-weight: 900;
+  font-stretch: 62%;
+  font-variation-settings: 'wdth' 62;
+  line-height: .86;
+  letter-spacing: 0;
+}
+
+.experience .tags li {
+  border-color: var(--color-line-strong);
+  background: transparent;
+}
+
+@media (min-width: 62rem) {
+  .experience .case .copy {
+    padding: var(--space-6) var(--space-7) var(--space-6) 0;
+  }
+}
+
+// Social: one profile per row, so a short list never leaves half the panel empty.
+.social-media .social-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--color-line-strong);
+}
+
+.social-media .social-link {
+  min-height: 6.5rem;
+  padding: var(--space-5) 0;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-line-strong);
+  border-radius: 0;
+}
+
+.social-media .social-link:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+.social-media .social-link:hover .name {
+  color: var(--color-accent-ink);
+}
+
+.social-media .social-link .name {
+  font-size: clamp(1.75rem, 1rem + 2.4vw, 3rem);
+  font-weight: 900;
+  font-stretch: 62%;
+  font-variation-settings: 'wdth' 62;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: color var(--duration-fast) ease;
+}
+
+.social-media .social-link .icon {
+  border-radius: 50%;
+}
+
+// Contact
+.contact .email-card {
+  padding: var(--space-5) 0;
+  background-color: transparent;
+  border: 0;
+  border-block: 1px solid var(--color-line-strong);
+  border-radius: 0;
+}
+
+.contact .email {
+  font-weight: 800;
+  font-stretch: 75%;
+  font-variation-settings: 'wdth' 75;
+  overflow-wrap: anywhere;
+}
+
+.contact .expect-item .icon {
+  border-radius: 50%;
+}
+
+// Legal
+.legal .legal-block {
+  border-color: var(--color-line-strong);
+}

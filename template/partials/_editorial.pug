@@ -1,0 +1,60 @@
+//- Scrollable editorial sections below the hero. They reuse the hero's type
+//- voice: condensed Archivo for headings, normal width for reading text.
+main.editorial#editorial
+  section.introduction#intro(aria-labelledby='introduction-title', tabindex='-1')
+    .introduction-grid
+      h2.introduction-title#introduction-title I turn complex systems into clear, purposeful technology.
+      .introduction-copy
+        p
+          | My work sits between machine learning, systems engineering and real-world constraints. I care about the first principles, the quiet details and the architecture that lets an idea perform beyond the prototype.
+        button.text-link#about-me-cta(type='button', data-view='about-me', aria-controls='article') Read my story
+
+  section.selected-work#work(aria-labelledby='selected-work-title', tabindex='-1')
+    header.selected-work-head
+      h2.section-title#selected-work-title Selected work
+      button.text-link#experience-cta(type='button', data-view='experience', aria-controls='article') Open the case study
+    button.project-feature(type='button', data-view='experience', aria-controls='article')
+      figure.project-image
+        picture
+          source(type='image/webp', srcset='./assets/img/bikes-640.webp 640w, ./assets/img/bikes.webp 1000w', sizes='(min-width: 90rem) 1296px, calc(100vw - 2.5rem)')
+          img(src='./assets/img/bikes.jpg', alt='Rows of docked bicycles in the Philadelphia bike share network', width='1000', height='750', loading='lazy', decoding='async')
+        figcaption Philadelphia, 2026
+      span.project-caption
+        span.project-heading
+          span.project-category Data and urban mobility
+          span.project-name Cycle Philly
+        span.project-summary
+          | A data-led exploration of usage patterns, station performance and infrastructure gaps across Philadelphia's bike share ecosystem.
+        span.project-arrow(aria-hidden='true')
+          svg(xmlns='http://www.w3.org/2000/svg', viewBox='0 0 24 24', focusable='false')
+            path(d='M7 17L17 7M9 7h8v8', fill='none', stroke='currentColor', stroke-width='2', stroke-linecap='round', stroke-linejoin='round')
+    a.work-row(href='https://github.com/DaJourJChristophe/pace', target='_blank', rel='noopener noreferrer')
+      span.work-heading
+        span.project-category Open source, C++
+        span.work-name Pace
+      span.work-desc
+        | A lightweight sampling profiler that finds bottlenecks and CPU hot spots while adding as little overhead as possible to the program it measures.
+      span.work-link
+        | View the code on GitHub
+        span.sr-only  (opens in a new tab)
+
+  section.services-preview#expertise(aria-labelledby='services-preview-title', tabindex='-1')
+    header.services-preview-head
+      h2.section-title#services-preview-title How I can help
+      button.text-link#services-cta(type='button', data-view='services', aria-controls='article') See what each service includes
+    button.service-preview-row(type='button', data-view='services', aria-controls='article')
+      span.service-name System design
+      span.service-desc Scalable distributed systems built for reliability, efficiency and long-term adaptability.
+    button.service-preview-row(type='button', data-view='services', aria-controls='article')
+      span.service-name Machine learning
+      span.service-desc Models that extract signal from complex data and improve with real-world feedback.
+    button.service-preview-row(type='button', data-view='services', aria-controls='article')
+      span.service-name Performance engineering
+      span.service-desc Faster critical paths and lower latency, pushed toward the hardware's limits.
+
+  section.contact-close#hire(aria-labelledby='contact-close-title', tabindex='-1')
+    h2.contact-close-title#contact-close-title Have something ambitious in mind?
+    .contact-close-row
+      p.contact-close-note Tell me what you're building and where it's stuck. I aim to respond within 3–5 business days.
+      button.btn.btn-accent.contact-close-link(type='button', data-view='contact', aria-controls='article')
+        span Start a project

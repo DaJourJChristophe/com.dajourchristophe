@@ -1,265 +1,405 @@
-// Landing hero banner, project counters, intro copy, CTA, and cursor-tracked text layers.
+// Landing hero.
+//
+// Three layers share one grid so the portrait can sit *between* the two halves
+// of the name: "Da'Jour" (back, ink) -> cut-out portrait -> "Christophe"
+// (front, international orange). Pointer parallax moves each layer by a
+// different amount (see hero-tracker.ts), which is what sells the depth.
+//
+// Name sizes are tied to the container width (cqi). At Archivo 62% width,
+// "CHRISTOPHE" measures ~4.5em and "DA'JOUR" ~3em, so 22cqi makes the last name
+// span the full content width and the first name runs a size larger.
+// On desktop both are also capped by viewport height so the hero fits one screen.
 .page .banner {
+  --hero-track-x: 0px;
+  --hero-track-y: 0px;
   --title-track-x: 0px;
   --title-track-y: 0px;
   --text-track-x: 0px;
   --text-track-y: 0px;
+  --hero-scroll: 0px;   // set by app-context.ts while the hero is on screen
 
-  position: relative;
-  grid-area: b;
-  padding: 26.5rem 0 0 12.5rem;
-  z-index: 3000;
+  padding: var(--nav-h) var(--gutter) 0;
+  transition: opacity var(--duration-base) ease;
 }
 
 .page .banner.hide {
   visibility: hidden;
+  opacity: 0;
 }
 
+.banner .banner-inner {
+  --back-size: 29cqi;
+  --front-size: 22cqi;
+
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto auto;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding-top: var(--space-5);
+}
+
+// The h1 only groups the two name layers for assistive tech; its children are
+// laid out directly on the hero grid.
 .banner .hero {
-  --hero-track-x: 0px;
-  --hero-track-y: 0px;
+  display: contents;
+}
 
-  position: absolute;
-  display: inline-block;
-  margin: 0;
-  top: 9rem;
-  left: 12.5rem;
-  color: #262525;
-  font-size: 150%;
-  font-family: 'Cossette Texte', sans-serif;
-  font-weight: 700;
-  font-style: normal;
+.banner .name {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-stretch: 62%;
+  font-variation-settings: 'wdth' 62;
+  line-height: .8;
+  letter-spacing: -.01em;
   text-transform: uppercase;
-  shape-rendering: geometricPrecision;
-  text-rendering: geometricPrecision;
-  transform: translate3d(var(--hero-track-x), var(--hero-track-y), 0) scaleX(4) scaleY(3);
-  transform-origin: left;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
 }
 
-@keyframes banner-hero-left-text-entry-animation {
-  from { opacity: .1; transform: translateX(-20%); }
-    to { opacity:  1; transform: translateX(   0); }
+.banner .name-back {
+  z-index: 1;
+  grid-area: 1 / 1 / 2 / 2;
+  align-self: start;
+  justify-self: start;
+  font-size: var(--back-size);
+  color: var(--color-ink);
+  // Farthest layer: drifts least with the pointer and lags behind on scroll.
+  transform: translate3d(var(--title-track-x), calc(var(--title-track-y) + var(--hero-scroll) * .22), 0);
 }
 
-.banner .hero .left-text {
-  display: inline-block;
-  opacity: .1;
-  transform: translateX(-20%);
-  animation: banner-hero-left-text-entry-animation 240ms linear 2.25s forwards;
+.banner .name-front {
+  z-index: 3;
+  grid-area: 3 / 1 / 4 / 2;
+  align-self: end;
+  justify-self: end;
+  // Optical correction: the cap height sits high in the line box.
+  margin-bottom: calc(var(--front-size) * -.02);
+  font-size: var(--front-size);
+  color: var(--color-accent-display);
+  // Nearest layer: moves most with the pointer and slightly ahead on scroll.
+  transform: translate3d(var(--hero-track-x), calc(var(--hero-track-y) - var(--hero-scroll) * .06), 0);
 }
 
-@keyframes banner-hero-right-text-entry-animation {
-  from { opacity: .1; transform: translateX(20%); }
-    to { opacity:  1; transform: translateX(  0); }
+// Cut-out portrait. Its jacket fades into the page so the figure has no hard
+// bottom edge, which lets "Christophe" read cleanly in front of it.
+.banner .portrait {
+  z-index: 2;
+  grid-area: 1 / 1 / 4 / 2;
+  justify-self: center;
+  width: min(100%, 26rem);
+  min-height: 0;
+  // The name must always read in full, so the portrait starts just under the
+  // baseline of "DA'JOUR" (the hair starts 11.2% down an image 1.25x its width).
+  margin-top: calc(var(--back-size) * .8 - min(100cqi, 26rem) * .14 + .75rem);
+  pointer-events: none;
 }
 
-.banner .hero .right-text {
-  display: inline-block;
-  opacity: .1;
-  transform: translateX(20%);
-  animation: banner-hero-right-text-entry-animation 240ms linear 2.25s forwards;
+.banner .portrait picture {
+  display: block;
+  height: 100%;
 }
 
-.banner .list {
-  max-width: 40rem;
-  display: flex;
+.banner .portrait img {
   width: 100%;
   height: auto;
-  margin: 0 0 0 4%;
-  padding: 0;
-  list-style-type: none;
+  // Fade the jacket out at the bottom and soften the cropped shoulders.
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 56%, transparent 94%),
+    linear-gradient(to right, transparent 2%, #000 22%, #000 78%, transparent 98%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 56%, transparent 94%),
+    linear-gradient(to right, transparent 2%, #000 22%, #000 78%, transparent 98%);
+  mask-composite: intersect;
+  filter: grayscale(1) contrast(1.04);
+  transform: translate3d(var(--text-track-x), calc(var(--text-track-y) + var(--hero-scroll) * .1), 0);
 }
 
-.banner .list > .list-item,
-.banner .list > .list-item + .list-item {
+// Intro copy, actions and highlights.
+.banner .hero-copy {
+  z-index: 4;
+  grid-area: 4 / 1 / 5 / 2;
   display: flex;
-  width: 131px;
-  height: 100%;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+  padding-top: var(--space-7);
 }
 
-.banner .list > .list-item:nth-child(2) {
-  justify-content: center;
-  align-items: center;
-  width: calc(100% - 262px);
-}
-
-.banner .list > .list-item:nth-child(2) hr {
-  width: 1px;
-  height: 57px;
-  border: none;
-  background-color: #888;
-  border-radius: 0;
-}
-
-.banner .left-panel {
-  width: 25px;
-  height: 100%;
-}
-
-.banner .left-panel svg {
-  display: block;
-  width: 20px;
-  height: 20px;
-  margin-top: 5px;
-}
-
-.banner .right-panel {
-  width: auto;
-  height: 100%;
-}
-
-.banner .right-panel h4 {
-  margin: 0;
-  line-height: 1;
-  color: #000;
-  font-size: 360%;
-  font-family: 'Roboto', sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 200;
-  font-style: normal;
-  font-variation-settings:
-    "wdth" 100;
-}
-
-.banner .right-panel span {
-  margin: 0 0 0 3px;
-  color: #666;
-  font-size: 90%;
-  font-family: 'Roboto', sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-  font-variation-settings:
-    "wdth" 100;
-}
-
-@keyframes banner-title-entry-animation {
-  from { opacity: .1; transform: translate(20%, 0); }
-    to { opacity:  1; transform: translate3d(var(--title-track-x), var(--title-track-y), 0); }
-}
-
-.banner .title {
-  max-width: 40rem;
-  margin: 11.5rem 0 0 0;
-  opacity: .1;
-  color: #000;
-  font-family: 'Instrument Serif', serif;
-  font-size: 245%;
-  font-weight: 400;
-  font-style: normal;
-  shape-rendering: geometricPrecision;
-  text-rendering: geometricPrecision;
-  transform: translate(20%, 0);
-  animation: banner-title-entry-animation 240ms linear 2.25s forwards;
-}
-
-.banner .title .sub {
-  margin-left: 8px;
-  color: #444;
-  font-size: 60%;
-  font-family: 'Roboto', sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 300;
-  font-style: normal;
-  font-variation-settings:
-    "wdth" 100;
-}
-
-@keyframes banner-text-entry-animation {
-  from { opacity: .1; transform: translate(-20%, 0); }
-    to { opacity:  1; transform: translate3d(var(--text-track-x), var(--text-track-y), 0); }
+.banner .role {
+  max-width: 22ch;
+  color: var(--color-ink);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-stretch: 88%;
+  font-variation-settings: 'wdth' 88;
+  line-height: 1.12;
+  letter-spacing: -.01em;
 }
 
 .banner .text {
-  max-width: 42.5rem;
-  margin: 20px 0 8.5rem 0;
-  line-height: 1.6;
-  opacity: .1;
-  color: #202020;
-  font-size: 110%;
-  font-family: 'Roboto', sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-  font-variation-settings:
-    "wdth" 100;
-  shape-rendering: geometricPrecision;
-  text-rendering: geometricPrecision;
-  transform: translate3d(var(--text-track-x), var(--text-track-y), 0);
-  animation: banner-text-entry-animation 240ms linear 2.25s forwards;
+  max-width: 34rem;
+  color: var(--color-ink-2);
+  font-size: var(--text-lg);
+  line-height: 1.55;
 }
 
-@keyframes banner-link-entry-animation {
-  from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-.banner .link {
-  max-width: 19rem;
+.banner .actions {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 12px 20px 12.5px 20px;
-  opacity: 0;
-  color: #111;
-  font-family: 'Roboto', sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-size: 105%;
-  font-style: normal;
-  font-variation-settings:
-    "wdth" 100;
-  border: 1px solid #111;
-  background: 0 0;
-  border-radius: 40px;
-  text-decoration: none;
-  animation: banner-link-entry-animation 240ms linear 2.5s forwards;
+  flex-wrap: wrap;
+  gap: var(--space-3);
 }
 
-.banner .link:hover {
-  color: white;
-  cursor: pointer;
-  background-color: #111;
+.banner .stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: var(--space-6);
+  margin: 0;
+  padding-top: var(--space-4);
 }
 
-.banner .icon {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  margin: 0 0 0 15px;
-  fill: #111;
+.banner .stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 
-.banner .link:hover .icon {
-  fill: white;
-}
-
-.banner .icon svg {
-  display: inline-block;
-  width: 100%;
-  height: 100%;
-}
-
-@keyframes banner-label-animation {
-  from { opacity: .00; }
-    to { opacity: .15; }
-}
-
-.banner .label {
-  display: none !important;
-  position: absolute;
-  top: 4.5rem;
-  left: -1.5rem;
+.banner .stat dt {
+  white-space: nowrap;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  font-stretch: 80%;
+  font-variation-settings: 'wdth' 80;
   line-height: 1;
-  opacity: 0;
-  color: #d4d4d4;
-  font-size: 1000%;
-  font-family: 'Instrument Serif', serif;
-  font-weight: 400;
-  font-style: normal;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  text-shadow: 1px 1px 1px rgba(255,255,255,.055), -1px -1px 1px rgba(0,0,0,.055);
-  animation: banner-label-animation 240ms linear 2.5s forwards;
-  z-index: -1;
+}
+
+.banner .stat dd {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
+// Bottom rail: disciplines on the left, his local time on the right, so a
+// client in another time zone knows when to expect a reply.
+.banner .disciplines {
+  z-index: 4;
+  grid-area: 5 / 1 / 6 / 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-7);
+  padding: var(--space-4) 0 var(--space-5);
+  border-top: 1px solid var(--color-line-strong);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.banner .discipline-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+
+.banner .local-time {
+  display: inline-flex;
+  gap: var(--space-2);
+  color: var(--color-muted);
+}
+
+.banner .local-time time {
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+// Tablet: give the portrait more room.
+@media (min-width: 40rem) {
+  .banner .portrait {
+    width: min(100%, 32rem);
+    margin-top: calc(var(--back-size) * .8 - min(100cqi, 32rem) * .14 + .75rem);
+  }
+
+  .banner .stats {
+    gap: var(--space-7);
+  }
+}
+
+// Desktop: one screen. Name back on top, copy left, portrait right of centre,
+// name front across the bottom, disciplines rail under everything.
+@media (min-width: 62rem) {
+  .banner .banner-inner {
+    --back-size: min(27cqi, 29svh);
+    --front-size: min(22cqi, 21svh);
+    --stage-h: clamp(40rem, 100svh - var(--nav-h), 64rem);
+    --portrait-w: min(var(--stage-h) * .78, 50cqi);
+
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    height: calc(100svh - var(--nav-h));
+    min-height: 40rem;
+    max-height: 64rem;
+    padding-top: var(--space-4);
+  }
+
+  .banner .name-back {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+
+  .banner .name-front {
+    grid-area: 3 / 1 / 4 / 3;
+  }
+
+  // The portrait is anchored to the end of "DA'JOUR" (~2.97em wide). His head
+  // starts ~30% across the image, so this offset parks it just past the "R"
+  // at every screen size: close enough to read as one composition, never
+  // covering a letter.
+  .banner .portrait {
+    grid-area: 1 / 1 / 4 / 3;
+    align-self: end;
+    justify-self: start;
+    width: var(--portrait-w);
+    margin-top: 0;
+    margin-left: calc(var(--back-size) * 2.97 - var(--portrait-w) * .27);
+  }
+
+  .banner .hero-copy {
+    grid-area: 2 / 1 / 3 / 2;
+    align-self: center;
+    max-width: 30rem;
+    padding: var(--space-5) 0;
+  }
+
+  .banner .role {
+    font-size: clamp(1.375rem, .9rem + .9vw, 1.875rem);
+  }
+
+  .banner .stat dd {
+    white-space: nowrap;
+  }
+
+  .banner .text {
+    font-size: var(--text-md);
+  }
+
+  .banner .disciplines {
+    grid-area: 4 / 1 / 5 / 3;
+    margin-top: var(--space-5);
+    padding-bottom: var(--space-5);
+  }
+}
+
+// Short desktop windows (1366x768 and smaller): the highlights also appear in
+// the About panel, so they give way and the intro paragraph stays.
+@media (min-width: 62rem) and (max-height: 50rem) {
+  .banner .stats {
+    display: none;
+  }
+
+  .banner .hero-copy {
+    gap: var(--space-4);
+  }
+}
+
+// Entrance. Content is only hidden when JS is running, so a failed script
+// never leaves an empty hero.
+@media (prefers-reduced-motion: no-preference) {
+  body.js-ready:not(.is-ready) .banner .name,
+  body.js-ready:not(.is-ready) .banner .portrait,
+  body.js-ready:not(.is-ready) .banner .hero-copy,
+  body.js-ready:not(.is-ready) .banner .disciplines {
+    opacity: 0;
+  }
+
+  // After the splash, wait for its curtain to clear before the hero builds.
+  body.from-splash {
+    --intro-delay: 380ms;
+  }
+
+  body.is-ready .banner .name-back {
+    animation: name-rise 900ms var(--ease-editorial) calc(var(--intro-delay, 0ms) + 80ms) both;
+  }
+
+  body.is-ready .banner .portrait {
+    animation: portrait-rise 1100ms var(--ease-editorial) calc(var(--intro-delay, 0ms) + 200ms) both;
+  }
+
+  body.is-ready .banner .name-front {
+    animation: name-rise 900ms var(--ease-editorial) calc(var(--intro-delay, 0ms) + 340ms) both;
+  }
+
+  body.is-ready .banner .hero-copy,
+  body.is-ready .banner .disciplines {
+    animation: copy-in 700ms var(--ease-out) calc(var(--intro-delay, 0ms) + 620ms) both;
+  }
+}
+
+@keyframes name-rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+    translate: 0 .18em;
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    translate: 0 0;
+  }
+}
+
+@keyframes portrait-rise {
+  from {
+    opacity: 0;
+    translate: 0 4%;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes copy-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+// Phones: the services section repeats the disciplines, so the rail keeps
+// only the local time.
+@media (max-width: 39.999rem) {
+  .banner .discipline-list {
+    display: none;
+  }
+
+  .banner .disciplines {
+    margin-top: var(--space-6);
+  }
+}
+
+// Narrow phones: one highlight per line, number then label.
+@media (max-width: 29.999rem) {
+  .banner .stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .banner .stat {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+
+  .banner .stat dt {
+    min-width: 6.5rem;
+  }
 }

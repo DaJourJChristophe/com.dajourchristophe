@@ -1,186 +1,367 @@
-// Primary navigation, logo mark, section links, and work-with-me CTA.
-@keyframes navigation-entry-animation {
-  from { opacity: 0; }
-    to { opacity: 1; }
-}
-
+// Primary navigation.
+// Phone/tablet: monogram, "Work with me" and a menu toggle; the section links
+// live in a full-height menu that drops from under the bar.
+// Desktop (62rem+): one row, links centred, availability beside the monogram.
+//
+// Scroll behaviour (driven by app-context.ts):
+// - body.scrolled    bar gets a surface and hairline
+// - body.name-docked the hero name has left the screen, so the bar shows a
+//                    small "Da'Jour Christophe" wordmark in its place
+// - body.nav-hidden  scrolling down hides the bar; scrolling up brings it back
 .page .navigation {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  grid-area: n;
-  opacity: 0;
-  overflow: hidden;
-  animation: navigation-entry-animation 240ms linear 2.5s forwards;
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: var(--nav-h);
+  padding: 0 var(--gutter);
+  background-color: color-mix(in srgb, var(--color-paper) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) ease,
+    border-color var(--duration-base) ease;
 }
 
-.navigation .list {
-  display: flex;
-  width: 100%;
+body.scrolled .page .navigation,
+body:has(.article.open) .page .navigation,
+body.menu-open .page .navigation {
+  background-color: color-mix(in srgb, var(--color-paper) 92%, transparent);
+  border-bottom-color: var(--color-line);
+}
+
+body.nav-hidden:not(.menu-open):not(:has(.article.open)) .page .navigation {
+  transform: translateY(-100%);
+}
+
+.navigation > .list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: 'brand cta menu';
+  align-items: center;
+  gap: var(--space-3);
   height: 100%;
-  margin: 0;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.navigation .brand { grid-area: brand; min-width: 0; }
+.navigation .cta { grid-area: cta; }
+.navigation .menu { grid-area: menu; }
+.navigation .sections,
+.navigation .status { display: none; }
+
+// Monogram + docked wordmark. The button is the "back to top / close panel" control.
+.navigation .brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  max-width: 100%;
   padding: 0;
-  list-style-type: none;
+  color: var(--color-ink);
+  background: none;
+  border: 0;
 }
 
-.navigation .list > .list-item,
-.navigation .list > .list-item + .list-item {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: auto;
-  height: 100%;
+.navigation .brand-mark {
   flex-shrink: 0;
+  width: 2.5rem;
+  height: auto;
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
-.navigation .list > .list-item:nth-child(1) {
-  width: var(--sidebar-width) !important;
+.navigation .brand-link:hover .brand-mark {
+  transform: rotate(-6deg);
 }
 
-.navigation .list > .list-item:nth-child(2) {
-  width: calc(82.5% - var(--sidebar-width));
-  padding-left: 52.5rem;
-}
-
-.navigation .list > .list-item:nth-child(1) .fig {
-  display: block;
-  width: 30px;
-  height: 30px;
-  margin: 0;
-  padding: 0;
-}
-
-.navigation .list > .list-item:nth-child(1) .fig > .obj {
-  display: block;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  background-image: url('../img/logo.svg');
-  background-attachment: local;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-}
-
-.navigation .list > .list-item:nth-child(3) {
-  width: 17.5%;
-  justify-content: flex-end;
-  padding-right: var(--sidebar-width);
-}
-
-.navigation .list > .list-item:nth-child(3) .link {
-  display: flex;
-  align-items: center;
-  padding: 1.25rem 2.5rem 1rem 2.75rem;
+.navigation .brand-name {
+  overflow: hidden;
+  font-size: var(--text-md);
+  font-weight: 900;
+  font-stretch: 62%;
+  font-variation-settings: 'wdth' 62;
   line-height: 1;
-  color: #111;
-  font-size: 90%;
-  font-weight: bold;
-  border: 1px solid #000;
-  background: 0 0;
-  border-radius: 20px;
-  text-decoration: none;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(.6em);
+  transition: opacity var(--duration-base) ease, transform var(--duration-base) var(--ease-out);
 }
 
-.navigation .list > .list-item:nth-child(3) .link:hover {
-  color: white;
-  cursor: pointer;
-  background-color: #000;
+body.name-docked .navigation .brand-name,
+body:has(.article.open) .navigation .brand-name {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.navigation .list > .list-item:nth-child(3) .link .icon {
-  display: inline-block;
-  margin: -2px 0 0 10px;
-  width: 14px;
-  height: 14px;
-  fill: #000;
-  transform: rotate(-45deg);
-}
-
-.navigation .list > .list-item:nth-child(3) .link:hover .icon {
-  fill: white;
-}
-
-.navigation .list .list {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  list-style-type: none;
-}
-
-.navigation .list .list > .list-item,
-.navigation .list .list > .list-item + .list-item {
-  display: flex;
-  justify-content: center;
+// Availability (desktop only). Gives way to the wordmark once it docks.
+.navigation .nav-status {
+  display: inline-flex;
   align-items: center;
-  width: auto !important;
-  height: 100%;
-  margin-right: 3rem;
-  padding: 0;
+  gap: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  transition: opacity var(--duration-base) ease;
 }
 
-.navigation .list .list > .list-item.active {
-  border-top: 2px solid #333;
+.navigation .nav-status .dot,
+.mobile-menu-status .dot {
+  width: .4rem;
+  height: .4rem;
+  background: #1a9e52;
 }
 
-.navigation .list .list > .list-item .link {
-  padding: 0;
-  color: #444;
-  font-size: 97.5%;
-  font-family: 'Roboto', sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-  font-variation-settings:
-    "wdth" 100;
-  border: none;
-  background: 0 0 !important;
-  border-radius: 0;
+body.name-docked .navigation .nav-status,
+body:has(.article.open) .navigation .nav-status {
+  opacity: 0;
+  pointer-events: none;
+}
+
+// Section links (desktop)
+.navigation .sections > .list {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.navigation .sections .list-item {
+  position: relative;
+}
+
+.navigation .sections .link {
   text-decoration: none;
-  transition: color 120ms linear;
-}
-
-.navigation .list .list > .list-item:not(.active) .link:hover {
-  color: #333;
-  cursor: pointer;
-  background: 0 0;
-}
-
-.navigation .list .list > .list-item.active .link {
-  margin-top: -2px;
-  color: #333;
-  cursor: default !important;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space-3);
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
   font-weight: 500;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  transition: color var(--duration-fast) ease;
 }
 
-.navigation .list .list > .list-item .link:focus {
-  outline: none;
+.navigation .sections .link:hover,
+.navigation .sections .list-item.active .link {
+  color: var(--color-ink);
 }
 
-.navigation .brand-logo {
-  display: block;
-  width: 250px;
-  height: 100%;
-  margin: auto;
-  shape-rendering: geometricPrecision;
-  text-rendering: geometricPrecision;
+.navigation .sections .list-item::after {
+  content: '';
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: .3rem;
+  height: 2px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--ease-out);
+  pointer-events: none;
 }
 
-.navigation .brand-logo text {
-  font-family: 'Meow Script', cursive;
-  font-size: 4.5rem;
-  font-style: normal;
-  font-weight: 400;
-  text-anchor: middle;
-  text-rendering: geometricPrecision;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-smooth: never;
+.navigation .sections .list-item.active::after,
+.navigation .sections .list-item:hover::after {
+  transform: scaleX(1);
 }
 
-.navigation .brand-logo text > textPath {
-  fill: #777;
+// Work with me CTA
+.navigation .cta .link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  color: var(--color-paper);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  background-color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.navigation .cta .link .icon {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.navigation .cta .link:hover {
+  color: var(--color-ink);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.navigation .cta .link:hover .icon {
+  transform: translate(2px, -2px);
+}
+
+// Menu toggle (phone/tablet)
+.menu-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 50%;
+}
+
+.menu-toggle span {
+  width: 16px;
+  height: 1.5px;
+  background: var(--color-ink);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+body.menu-open .menu-toggle span:first-child {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+body.menu-open .menu-toggle span:last-child {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+// Full-height menu. It is positioned against the bar itself (absolute, top 100%)
+// because the bar's backdrop-filter makes it the containing block for fixed
+// children: a fixed menu would be squeezed into the bar's 72px.
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: calc(100dvh - var(--nav-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  visibility: hidden;
+  opacity: 0;
+  background: var(--color-paper);
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path var(--duration-slow) var(--ease-editorial),
+    opacity var(--duration-base) ease,
+    visibility 0s linear var(--duration-slow);
+}
+
+body.menu-open .mobile-menu {
+  visibility: visible;
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transition-delay: 0s;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+.mobile-menu-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-7);
+  min-height: 100%;
+  padding: var(--space-6) var(--gutter) var(--space-6);
+}
+
+.mobile-menu-list li {
+  border-bottom: 1px solid var(--color-line-strong);
+}
+
+.mobile-menu-list li:first-child {
+  border-top: 1px solid var(--color-line-strong);
+}
+
+.mobile-menu-list a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0;
+  color: var(--color-ink);
+  font-size: clamp(2.5rem, 13vw, 4.5rem);
+  font-weight: 900;
+  font-stretch: 62%;
+  font-variation-settings: 'wdth' 62;
+  line-height: 1;
+  text-align: left;
+  text-transform: uppercase;
+  background: none;
+  border: 0;
+  transition: color var(--duration-fast) ease;
+}
+
+.mobile-menu-list a:hover {
+  color: var(--color-accent-ink);
+}
+
+.mobile-menu-list a:focus-visible {
+  outline-offset: -2px;
+}
+
+.mobile-menu-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+// Small phones: icon-only CTA so the bar never wraps.
+@media (max-width: 23.999rem) {
+  .navigation .cta .link {
+    padding-inline: var(--space-3);
+  }
+}
+
+@media (min-width: 62rem) {
+  .navigation > .list {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: 'brand sections cta';
+    gap: var(--space-5);
+  }
+
+  .navigation .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .navigation .status {
+    display: block;
+    grid-area: brand;
+    justify-self: start;
+    // Sits just after the monogram; the wordmark takes this place when docked.
+    margin-left: calc(2.5rem + var(--space-4));
+  }
+
+  .navigation .sections {
+    display: block;
+  }
+
+  .navigation .cta {
+    justify-self: end;
+  }
+
+  .navigation .menu,
+  .mobile-menu {
+    display: none;
+  }
+}
+
+// Phones: no room for the wordmark beside "Work with me" and the toggle.
+@media (max-width: 35.999rem) {
+  .navigation .brand-name {
+    display: none;
+  }
 }

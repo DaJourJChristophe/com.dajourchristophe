@@ -19,6 +19,34 @@ export type NullableElement<T extends Element> = T | null;
 export type ArticleView = 'about-me' | 'contact' | 'experience' | 'privacy' | 'services' | 'social-media' | 'terms';
 
 /**
+ * Public shareable URL hashes used for major portfolio sections.
+ */
+export const SECTION_HASHES: Record<ArticleView, string> = {
+  'about-me': 'about',
+  contact: 'contact',
+  experience: 'experience',
+  privacy: 'privacy',
+  services: 'services',
+  'social-media': 'social',
+  terms: 'terms'
+};
+
+/**
+ * Every article view, in the order used for URL routing (`#services`, `#contact`, ...).
+ */
+export const ARTICLE_VIEWS: readonly ArticleView[] = ['about-me', 'contact', 'experience', 'privacy', 'services', 'social-media', 'terms'];
+
+/**
+ * Narrows an arbitrary string (for example a URL hash) to a known article view.
+ *
+ * @param value - Candidate view name.
+ * @returns `true` when `value` names an article view.
+ */
+export function isArticleView(value: string): value is ArticleView {
+  return (ARTICLE_VIEWS as readonly string[]).includes(value);
+}
+
+/**
  * Browser events captured by the application context and redistributed to
  * active states/controllers.
  */

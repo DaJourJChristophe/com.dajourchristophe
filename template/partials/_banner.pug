@@ -1,38 +1,48 @@
-//- Landing banner hero, summary stats, intro copy, and primary CTA.
+//- Landing hero. The name is split into two layers around a cut-out portrait:
+//- "Da'Jour" sits behind him, "Christophe" crosses in front of his jacket.
+//- Screen readers get the full name and role once, from the visually hidden span.
 header.banner#banner(aria-labelledby='landing-title')
-  h1.hero#landing-title
-    span.left-text Da'Jour&nbsp;&nbsp;J.
-    br
-    span.right-text Christophe
-  ul.list(aria-label='Project highlights')
-    li.list-item
-      .left-panel
-        svg(xmlns='http://www.w3.org/2000/svg', viewBox='0 0 640 640')
-          path(d='M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z')
-      .right-panel
-        h4 200
-        span Projects completed
-    li.list-item
-      hr
-    li.list-item
-      .left-panel
-        svg(xmlns='http://www.w3.org/2000/svg', viewBox='0 0 640 640')
-          path(d='M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z')
-      .right-panel
-        h4 50
-        span Startups raised
-  h2.title
-    | AI Systems Engineer,
-    span.sub Alamogordo, NM
-  p.text
-    | I design and implement
-    strong  custom machine learning and systems infrastructure
-    |  in C++/Python, from
-    strong  vector engines and schedulers
-    |  to production-ready intelligent systems.
-  button.link#open-cta(type='button', aria-label='Open Cycle Philly experience panel')
-    span See me in-action
-    figure.icon
-      svg(xmlns='http://www.w3.org/2000/svg', viewBox='0 0 640 640')
-        path(d='M598.6 342.6C611.1 330.1 611.1 309.8 598.6 297.3L470.6 169.3C458.1 156.8 437.8 156.8 425.3 169.3C412.8 181.8 412.8 202.1 425.3 214.6L498.7 288L64 288C46.3 288 32 302.3 32 320C32 337.7 46.3 352 64 352L498.7 352L425.3 425.4C412.8 437.9 412.8 458.2 425.3 470.7C437.8 483.2 458.1 483.2 470.6 470.7L598.6 342.7z')
-  label.label INTELLIGENCE
+  .banner-inner
+    h1.hero#landing-title
+      span.sr-only Da'Jour J. Christophe, AI systems engineer
+      span.name.name-back(aria-hidden='true') Da'Jour
+      span.name.name-front(aria-hidden='true') Christophe
+
+    figure.portrait
+      picture
+        source(type='image/webp', srcset='./assets/img/portrait-cutout-sm.webp 600w, ./assets/img/portrait-cutout.webp 960w', sizes='(min-width: 62rem) 42vw, 92vw')
+        img(src='./assets/img/portrait-cutout.webp', width='960', height='1200', alt="Portrait of Da'Jour J. Christophe", fetchpriority='high', decoding='async')
+
+    .hero-copy
+      p.role AI systems engineer in Alamogordo, New Mexico
+      p.text
+        | I design and implement
+        strong  custom machine learning and systems infrastructure
+        |  in C++ and Python, from
+        strong  vector engines and schedulers
+        |  to production-ready intelligent systems.
+      .actions
+        button.link.btn.btn-primary#open-cta(type='button', aria-label='See my work: the Cycle Philly case study', aria-controls='article')
+          span See my work
+          svg.icon(xmlns='http://www.w3.org/2000/svg', viewBox='0 0 24 24', aria-hidden='true', focusable='false')
+            path(d='M5 12h14M13 6l6 6-6 6', fill='none', stroke='currentColor', stroke-width='2', stroke-linecap='round', stroke-linejoin='round')
+        button.btn.btn-ghost(type='button', data-view='about-me', aria-controls='article') About me
+      dl.stats(aria-label='Highlights')
+        .stat
+          dt 10+
+          dd years in software
+        .stat
+          dt 8+
+          dd years in the US Air Force
+        .stat
+          dt C++ / Python
+          dd core languages
+
+    .disciplines
+      ul.discipline-list(aria-label='What I work on')
+        li System design
+        li Machine learning
+        li Performance engineering
+      p.local-time
+        | Alamogordo
+        time#hero-clock Mountain Time

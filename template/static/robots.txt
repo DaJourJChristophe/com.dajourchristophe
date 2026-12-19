@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: http://dajourchristophe.com/sitemap.xml
+Sitemap: https://dajourchristophe.com/sitemap.xml

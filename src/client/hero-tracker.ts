@@ -8,12 +8,12 @@ export class HeroTracker implements AppEventReceiver {
   private readonly banner: HTMLElement | null;
 
   private readonly hero: HTMLElement | null;
-  private readonly heroMaxX = 10;
-  private readonly heroMaxY = 6;
-  private readonly titleMaxX = 5;
-  private readonly titleMaxY = 3;
-  private readonly textMaxX = 4;
-  private readonly textMaxY = 2.5;
+  private readonly heroMaxX = 28;
+  private readonly heroMaxY = 14;
+  private readonly titleMaxX = 12;
+  private readonly titleMaxY = 6;
+  private readonly textMaxX = 8;
+  private readonly textMaxY = 5;
   private readonly aboutHeroMaxX = 12;
   private readonly aboutHeroMaxY = 7;
   private readonly aboutCounterMaxX = 3;
@@ -43,9 +43,8 @@ export class HeroTracker implements AppEventReceiver {
     'label',
     '.navigation',
     '.footer',
-    '.banner .hero',
-    '.banner .title',
-    '.banner .text',
+    '.banner .hero-copy',
+    '.banner .disciplines',
     '.article .title',
     '.article .text',
     '.article p',

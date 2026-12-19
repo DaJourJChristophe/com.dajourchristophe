@@ -1,6 +1,7 @@
 import { addListener, composeCleanups, resolveElements } from './dom';
 import { AppContext } from './app-context';
 import { GuardController } from './guard-controller';
+import { LocalClock } from './local-clock';
 import { PageController } from './page-controller';
 import { SplashCanvasController } from './splash-canvas-controller';
 
@@ -64,4 +65,5 @@ if (!elements) {
   const app = new AppContext(controller, elements.pageRoot);
 
   app.start();
+  new LocalClock().start();
 }

@@ -125,7 +125,10 @@ test('service app serves sitemap.xml from the web root', async () => {
     assert.equal(response.status, 200);
     assert.match(response.headers.get('content-type') ?? '', /application\/xml/);
     assert.match(body, /<urlset/);
-    assert.match(body, /<loc>http:\/\/dajourchristophe\.com\/<\/loc>/);
+    assert.match(body, /<loc>https:\/\/dajourchristophe\.com\/<\/loc>/);
+    assert.match(body, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+    // Fragment URLs (#services, ...) are the same page to search engines.
+    assert.doesNotMatch(body, /<loc>[^<]*#/);
   } finally {
     await server.close();
   }
@@ -144,7 +147,7 @@ test('service app serves robots.txt from the web root', async () => {
     assert.match(response.headers.get('content-type') ?? '', /text\/plain/);
     assert.match(body, /User-agent: \*/);
     assert.match(body, /Allow: \//);
-    assert.match(body, /Sitemap: http:\/\/dajourchristophe\.com\/sitemap\.xml/);
+    assert.match(body, /Sitemap: https:\/\/dajourchristophe\.com\/sitemap\.xml/);
   } finally {
     await server.close();
   }

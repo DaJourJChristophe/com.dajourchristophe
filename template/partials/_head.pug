@@ -1,21 +1,95 @@
-//- Document metadata, font preconnects, and stylesheet reference.
+//- Document metadata, SEO and social sharing tags, font loading, and stylesheet reference.
 head
   meta(charset='utf-8')
-  meta(name='viewport', content='width=device-width, initial-scale=1.0, shrink-to-fit=no')
-  meta(http-equiv='x-ua-compatible', content='IE=edge, chrome=1')
-  meta(name='description', content='')
-  meta(name='x-build-marker', content='2026-04-10-live-check')
-  meta(name='msapplication-TileImage', content='./assets/img/logo.svg')
-  meta(name='msapplication-TileColor', content='#ffffff')
-  link(rel='preconnect', href='https://fonts.googleapis.com')
-  link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
-  title Da'Jour Christophe
-  link(rel='icon', type='image/svg+xml', href='./assets/img/logo.svg')
-  link(rel='shortcut icon', href='./assets/img/logo.svg')
-  link(rel='apple-touch-icon', href='./assets/img/logo.svg')
-  link(href='https://fonts.googleapis.com/css2?family=Meow+Script&display=swap', rel='stylesheet')
-  link(href='https://fonts.googleapis.com/css2?family=Meow+Script&family=Roboto:ital,wdth,wght@0,87.5,100..900;1,87.5,100..900&display=swap', rel='stylesheet')
-  link(href='https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Meow+Script&family=Roboto:ital,wdth,wght@0,87.5,100..900;1,87.5,100..900&display=swap', rel='stylesheet')
-  link(href='https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&display=swap', rel='stylesheet')
-  link(href='https://fonts.googleapis.com/css2?family=Cossette+Texte:wght@400;700&display=swap', rel='stylesheet')
+  meta(name='viewport', content='width=device-width, initial-scale=1, viewport-fit=cover')
+  title Da'Jour Christophe | AI Systems Engineer, C++ and Python
+  meta(name='description', content="Da'Jour J. Christophe is an AI systems engineer in Alamogordo, New Mexico, building custom machine learning and systems infrastructure in C++ and Python.")
+  meta(name='author', content="Da'Jour J. Christophe")
+  meta(name='robots', content='index, follow, max-image-preview:large, max-snippet:-1')
+  meta(name='theme-color', content='#e3e3e0')
+  meta(name='color-scheme', content='light')
+  link(rel='canonical', href='https://dajourchristophe.com/')
+  link(rel='me', href='https://github.com/DaJourJChristophe')
+
+  //- Open Graph and Twitter cards so shared links show a title, summary and image.
+  meta(property='og:type', content='profile')
+  meta(property='og:site_name', content="Da'Jour Christophe")
+  meta(property='og:locale', content='en_US')
+  meta(property='og:title', content="Da'Jour Christophe | AI Systems Engineer")
+  meta(property='og:description', content='Custom machine learning and systems infrastructure in C++ and Python, from vector engines and schedulers to production-ready intelligent systems.')
+  meta(property='og:url', content='https://dajourchristophe.com/')
+  meta(property='og:image', content='https://dajourchristophe.com/assets/img/og-image.jpg')
+  meta(property='og:image:type', content='image/jpeg')
+  meta(property='og:image:width', content='1200')
+  meta(property='og:image:height', content='630')
+  meta(property='og:image:alt', content="Da'Jour Christophe, AI systems engineer in Alamogordo, New Mexico")
+  meta(property='profile:first_name', content="Da'Jour")
+  meta(property='profile:last_name', content='Christophe')
+  meta(name='twitter:card', content='summary_large_image')
+  meta(name='twitter:title', content="Da'Jour Christophe | AI Systems Engineer")
+  meta(name='twitter:description', content='Custom machine learning and systems infrastructure in C++ and Python.')
+  meta(name='twitter:image', content='https://dajourchristophe.com/assets/img/og-image.jpg')
+  meta(name='twitter:image:alt', content="Da'Jour Christophe, AI systems engineer in Alamogordo, New Mexico")
+
+  link(rel='icon', type='image/svg+xml', href='./assets/img/favicon.svg')
+  link(rel='icon', type='image/png', href='./assets/img/favicon-32.png', sizes='32x32')
+  link(rel='apple-touch-icon', href='./assets/img/apple-touch-icon.png', sizes='180x180')
+
+  //- Fonts are self-hosted (see _foundation.scss): no third-party requests. Both files used above the fold are preloaded.
+  link(rel='preload', as='font', type='font/woff2', href='./assets/fonts/archivo-latin-wdth-normal.woff2', crossorigin)
+  link(rel='preload', as='font', type='font/woff2', href='./assets/fonts/meow-script-latin-400-normal.woff2', crossorigin)
+
+  link(rel='preload', as='image', type='image/webp', href='./assets/img/portrait-cutout.webp', imagesrcset='./assets/img/portrait-cutout-sm.webp 600w, ./assets/img/portrait-cutout.webp 960w', imagesizes='(min-width: 62rem) 42vw, 92vw')
   link(rel='stylesheet', href=cssHref)
+
+  //- Structured data: the page is a profile page about one person, on his own website.
+  script(type='application/ld+json').
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://dajourchristophe.com/#website",
+          "url": "https://dajourchristophe.com/",
+          "name": "Da'Jour Christophe",
+          "inLanguage": "en-US",
+          "publisher": { "@id": "https://dajourchristophe.com/#person" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://dajourchristophe.com/#profile",
+          "url": "https://dajourchristophe.com/",
+          "name": "Da'Jour Christophe | AI Systems Engineer, C++ and Python",
+          "isPartOf": { "@id": "https://dajourchristophe.com/#website" },
+          "mainEntity": { "@id": "https://dajourchristophe.com/#person" },
+          "primaryImageOfPage": "https://dajourchristophe.com/assets/img/og-image.jpg",
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://dajourchristophe.com/#person",
+          "name": "Da'Jour J. Christophe",
+          "givenName": "Da'Jour",
+          "familyName": "Christophe",
+          "jobTitle": "AI Systems Engineer",
+          "description": "AI systems engineer building custom machine learning and systems infrastructure in C++ and Python, from vector engines and schedulers to production-ready intelligent systems.",
+          "url": "https://dajourchristophe.com/",
+          "image": "https://dajourchristophe.com/assets/img/portrait.jpg",
+          "email": "mailto:contact@dajourchristophe.com",
+          "address": { "@type": "PostalAddress", "addressLocality": "Alamogordo", "addressRegion": "NM", "addressCountry": "US" },
+          "sameAs": ["https://github.com/DaJourJChristophe"],
+          "knowsAbout": ["Machine learning", "Meta-learning", "Systems design", "Distributed systems", "Performance engineering", "Vector search", "C++", "Python"],
+          "knowsLanguage": "en"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://dajourchristophe.com/#pace",
+          "name": "Pace",
+          "description": "A lightweight sampling profiler that finds bottlenecks and CPU hot spots with minimal overhead.",
+          "codeRepository": "https://github.com/DaJourJChristophe/pace",
+          "programmingLanguage": "C++",
+          "license": "https://www.apache.org/licenses/LICENSE-2.0",
+          "author": { "@id": "https://dajourchristophe.com/#person" }
+        }
+      ]
+    }

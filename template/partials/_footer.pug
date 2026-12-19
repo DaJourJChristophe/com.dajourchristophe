@@ -1,8 +1,22 @@
-//- Legal footer links and dynamic article host.
-footer#footer.footer(aria-label='Legal links')
-  ul.legal-list
-    li.legal-item
-      button.legal-link#terms-cta(type='button', aria-label='Open terms of service') Terms of Service
-    li.legal-item
-      button.legal-link#privacy-cta(type='button', aria-label='Open privacy policy') Privacy Policy
-article.article#article(aria-live='polite', aria-label='Portfolio detail panel')
+//- Landing footer: direct contact, profiles, back to top and legal links,
+//- plus the dynamic article host used by the detail panels.
+footer#footer.footer
+  .footer-main
+    p.footer-name Da'Jour J. Christophe
+    ul.footer-links(aria-label='Contact and profiles')
+      li
+        a.footer-link(href='mailto:contact@dajourchristophe.com') contact@dajourchristophe.com
+      li
+        a.footer-link(href='https://github.com/DaJourJChristophe', target='_blank', rel='me noopener noreferrer') GitHub
+      li
+        button.footer-link#social-media-cta(type='button', data-view='social-media', aria-controls='article') All profiles
+      li
+        button.footer-link#back-to-top(type='button') Back to top
+  .footer-legal
+    p.copyright © 2026 Da'Jour J. Christophe
+    ul.legal-list(aria-label='Legal')
+      li.legal-item
+        button.legal-link#terms-cta(type='button', aria-label='Open terms of service', aria-controls='article') Terms of Service
+      li.legal-item
+        button.legal-link#privacy-cta(type='button', aria-label='Open privacy policy', aria-controls='article') Privacy Policy
+article.article#article(aria-label='Portfolio detail panel')

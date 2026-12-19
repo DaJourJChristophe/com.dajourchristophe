@@ -1,6 +1,7 @@
 import type { AppEvent, AppEventReceiver, ArticleView } from './types';
 import { AppStateKind } from './types';
 import { HeroTracker } from './hero-tracker';
+import { isElementTarget } from './dom';
 import type { PageController } from './page-controller';
 import { SplashCanvasController } from './splash-canvas-controller';
 import type { AppContext } from './app-context';
@@ -89,28 +90,43 @@ export abstract class InteractiveState extends AppState {
   public override handleEvent(appEvent: AppEvent): void {
     super.handleEvent(appEvent);
 
-    this.controller.handleLandingEvent(appEvent, {
-      onAboutMe: (): void => {
-        this.context.showArticle('about-me');
-      },
-      onContact: (): void => {
-        this.context.showArticle('contact');
-      },
-      onExperience: (): void => {
-        this.context.showArticle('experience');
-      },
-      onPrivacy: (): void => {
-        this.context.showArticle('privacy');
-      },
-      onServices: (): void => {
-        this.context.showArticle('services');
-      },
-      onSocialMedia: (): void => {
-        this.context.showArticle('social-media');
-      },
-      onTerms: (): void => {
-        this.context.showArticle('terms');
+    // The monogram and "Back to top" are "home": they close an open panel, otherwise scroll to the top.
+    if (appEvent.type === 'click' && isElementTarget(appEvent.target) && appEvent.target.closest('#brand-home, #back-to-top')) {
+      appEvent.event.preventDefault();
+
+      if (this.kind === AppStateKind.Toggled) {
+        this.context.closeArticle();
+        return;
       }
+
+      this.controller.closeMobileMenu();
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      return;
+    }
+
+    // Section links (navbar and phone menu) scroll the page; an open panel closes first.
+    const scrollLink = appEvent.type === 'click' && isElementTarget(appEvent.target)
+      ? appEvent.target.closest<HTMLElement>('[data-scroll]')
+      : null;
+
+    if (scrollLink && scrollLink.dataset.scroll) {
+      appEvent.event.preventDefault();
+      this.controller.closeMobileMenu();
+      const sectionId = scrollLink.dataset.scroll;
+
+      if (this.kind === AppStateKind.Toggled) {
+        this.context.closeArticle();
+        window.setTimeout((): void => this.controller.scrollToSection(sectionId), 80);
+        return;
+      }
+
+      this.controller.scrollToSection(sectionId);
+      return;
+    }
+
+    this.controller.handleLandingEvent(appEvent, (view): void => {
+      this.context.showArticle(view);
     });
   }
 }
@@ -132,8 +148,8 @@ export class SplashState extends AppState {
     this.receivers.push(this.splashCanvas);
     this.splashCanvas.start();
     this.timeoutId = window.setTimeout((): void => {
-      this.context.showLanding();
-    }, 2500);
+      this.context.finishSplash();
+    }, 900);
   }
 
   /**
@@ -142,6 +158,9 @@ export class SplashState extends AppState {
    * @returns Nothing.
    */
   public exit(): void {
+    // Lets the hero wait for the splash curtain before it animates in.
+    document.body.classList.add('from-splash');
+
     if (this.timeoutId) {
       window.clearTimeout(this.timeoutId);
       this.timeoutId = 0;
@@ -165,6 +184,11 @@ export class LandingState extends InteractiveState {
    */
   public override enter(): void {
     super.enter();
+    document.body.classList.remove('menu-open');
+    document.getElementById('menu-toggle')?.setAttribute('aria-expanded', 'false');
+    document.getElementById('menu-toggle')?.setAttribute('aria-label', 'Open navigation menu');
+    document.getElementById('mobile-menu')?.setAttribute('aria-hidden', 'true');
+    this.controller.markReady();
     this.controller.showBodyBackground();
     this.controller.showBanner();
     this.controller.showFooter();
@@ -200,6 +224,8 @@ export class ToggledState extends InteractiveState {
    */
   public override enter(): void {
     super.enter();
+    this.controller.closeMobileMenu();
+    this.controller.markReady();
     this.controller.hideBodyBackground();
     this.controller.hideBanner();
     this.controller.hideFooter();
@@ -217,7 +243,7 @@ export class ToggledState extends InteractiveState {
   public override handleEvent(appEvent: AppEvent): void {
     super.handleEvent(appEvent);
     this.controller.handleArticleEvent(appEvent, (): void => {
-      this.context.showLanding();
+      this.context.closeArticle();
     });
   }
 }

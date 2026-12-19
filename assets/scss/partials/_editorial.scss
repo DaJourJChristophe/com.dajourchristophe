@@ -1,0 +1,417 @@
+// Editorial sections below the hero. Headings borrow the hero's condensed
+// Archivo voice; reading text stays at normal width. No numbered labels: the
+// sections are not a sequence.
+.editorial {
+  position: relative;
+  z-index: 2;
+  background: var(--color-paper);
+}
+
+body.js-ready .editorial .reveal-ready {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--duration-editorial) var(--ease-editorial),
+    transform var(--duration-editorial) var(--ease-editorial);
+}
+
+body.js-ready .editorial .reveal-ready.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.editorial section {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+// Shared condensed display voice (same face and width as the hero name).
+.section-title,
+.project-name,
+.service-name,
+.contact-close-title {
+  font-weight: 900;
+  font-stretch: 62%;
+  font-variation-settings: 'wdth' 62;
+  line-height: .86;
+  letter-spacing: -.005em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: clamp(3rem, 1.2rem + 6vw, 7rem);
+}
+
+// Introduction
+.introduction {
+  padding-block: var(--space-9);
+}
+
+.introduction-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.introduction-title {
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 1.3rem + 4.4vw, 5.75rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-variation-settings: 'wdth' 75;
+  line-height: .96;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+
+.introduction-copy {
+  max-width: 34rem;
+  align-self: end;
+  color: var(--color-ink-2);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: var(--space-4);
+  padding: 0;
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 650;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .35em;
+  transition: text-decoration-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.text-link:hover {
+  color: var(--color-accent-ink);
+}
+
+// Selected work (inverted band)
+.selected-work {
+  padding-block: var(--space-9);
+  color: var(--color-paper);
+  background: var(--color-ink);
+}
+
+.editorial .selected-work {
+  max-width: none;
+  padding-inline: max(var(--gutter), calc((100% - var(--content-max)) / 2 + var(--gutter)));
+}
+
+.selected-work .text-link {
+  color: var(--color-paper);
+}
+
+.selected-work .text-link:hover {
+  color: var(--color-accent);
+}
+
+.selected-work-head,
+.services-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-7);
+}
+
+.project-feature {
+  display: block;
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.project-image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #1c1c1c;
+}
+
+.project-image picture,
+.project-image img {
+  width: 100%;
+  height: 100%;
+}
+
+.project-image img {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.06);
+  transition: transform 900ms var(--ease-out), filter var(--duration-slow) var(--ease-out);
+}
+
+.project-feature:hover .project-image img {
+  transform: scale(1.02);
+  filter: grayscale(.3) contrast(1.04);
+}
+
+.project-image figcaption {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-ink);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  background: var(--color-paper);
+  border-radius: var(--radius-pill);
+}
+
+.project-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-5);
+  padding-top: var(--space-5);
+}
+
+.project-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.project-category {
+  color: rgba(227, 227, 224, .7);
+  font-size: var(--text-sm);
+}
+
+.project-name {
+  font-size: clamp(3rem, 1.5rem + 5vw, 6rem);
+}
+
+.project-summary {
+  grid-column: 1 / -1;
+  max-width: 34rem;
+  color: rgba(227, 227, 224, .78);
+  line-height: 1.6;
+}
+
+.project-arrow {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid rgba(227, 227, 224, .35);
+  border-radius: 50%;
+  transition: color var(--duration-fast) ease, background var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.project-arrow svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.project-feature:hover .project-arrow {
+  color: var(--color-ink);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+// Second project: a text row under the featured case study, linking to the code.
+.work-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  color: var(--color-paper);
+  text-decoration: none;
+  border-top: 1px solid rgba(227, 227, 224, .3);
+}
+
+.work-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.work-name {
+  font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem);
+  font-weight: 900;
+  font-stretch: 62%;
+  font-variation-settings: 'wdth' 62;
+  line-height: .86;
+  text-transform: uppercase;
+  transition: color var(--duration-fast) ease;
+}
+
+.work-desc {
+  max-width: 34rem;
+  color: rgba(227, 227, 224, .78);
+  line-height: 1.6;
+}
+
+.work-link {
+  justify-self: start;
+  font-size: var(--text-sm);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+.work-row:hover .work-name,
+.work-row:hover .work-link {
+  color: var(--color-accent);
+}
+
+// Sections receive focus when reached from the navbar; the heading is the cue.
+.editorial section:focus {
+  outline: none;
+}
+
+@media (min-width: 48rem) {
+  .work-row {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 26rem) 11.5rem;
+    align-items: end;
+    gap: var(--space-5);
+  }
+
+  .work-link {
+    justify-self: end;
+    white-space: nowrap;
+  }
+}
+
+// Services
+.services-preview {
+  padding-block: var(--space-9);
+}
+
+.services-preview-head {
+  margin-bottom: var(--space-5);
+}
+
+.service-preview-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-5) 0;
+  color: var(--color-ink);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--color-line-strong);
+}
+
+.service-preview-row:last-of-type {
+  border-bottom: 1px solid var(--color-line-strong);
+}
+
+.service-name {
+  font-size: clamp(2rem, 1rem + 3vw, 3.75rem);
+  transition: color var(--duration-fast) ease;
+}
+
+.service-desc {
+  max-width: 30rem;
+  color: var(--color-muted);
+  font-size: var(--text-md);
+  line-height: 1.5;
+}
+
+.service-preview-row:hover .service-name {
+  color: var(--color-accent-ink);
+}
+
+// Closing call to action
+.contact-close {
+  padding-block: var(--space-9);
+  border-top: 1px solid var(--color-line-strong);
+}
+
+.contact-close-title {
+  max-width: 11ch;
+  font-size: clamp(3.5rem, 1rem + 9vw, 10rem);
+}
+
+.contact-close-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-7);
+  margin-top: var(--space-7);
+}
+
+.contact-close-note {
+  max-width: 30rem;
+  color: var(--color-ink-2);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.contact-close-link {
+  min-height: 3.5rem;
+  padding-inline: var(--space-6);
+  font-size: var(--text-md);
+}
+
+@media (min-width: 48rem) {
+  // Featured project and the rows under it share one column grid so their
+  // summaries line up.
+  .project-caption {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 26rem) 11.5rem;
+  }
+
+  .project-summary {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .project-arrow {
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  .service-preview-row {
+    grid-template-columns: minmax(0, 1.4fr) minmax(14rem, 1fr);
+    align-items: center;
+    gap: var(--space-6);
+  }
+}
+
+@media (min-width: 62rem) {
+  .introduction-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(18rem, .65fr);
+    gap: var(--space-8);
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .introduction,
+  .selected-work,
+  .services-preview,
+  .contact-close {
+    padding-block: var(--space-8);
+  }
+
+  .project-image {
+    aspect-ratio: 4 / 5;
+  }
+
+  .project-arrow {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .contact-close-link {
+    width: 100%;
+  }
+}

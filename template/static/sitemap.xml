@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- One page. Panels (#about, #services, ...) are URL fragments, which search
+       engines treat as the same page, so they are not listed separately. -->
   <url>
-    <loc>http://dajourchristophe.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://dajourchristophe.com/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>

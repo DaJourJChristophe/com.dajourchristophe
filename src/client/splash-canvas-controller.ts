@@ -12,7 +12,7 @@ export class SplashCanvasController implements AppEventReceiver {
   private currentProgress = 0;
   private startTime = 0;
   private readonly delay = 70;
-  private readonly duration = 1250;
+  private readonly duration = 700;
   private frame = 0;
   private frameFallback = 0;
   private layout: SplashLayout | null = null;
