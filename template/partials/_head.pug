@@ -35,9 +35,12 @@ head
   link(rel='icon', type='image/png', href='./assets/img/favicon-32.png', sizes='32x32')
   link(rel='apple-touch-icon', href='./assets/img/apple-touch-icon.png', sizes='180x180')
 
-  //- Fonts are self-hosted (see _foundation.scss): no third-party requests. Both files used above the fold are preloaded.
-  link(rel='preload', as='font', type='font/woff2', href='./assets/fonts/archivo-latin-wdth-normal.woff2', crossorigin)
-  link(rel='preload', as='font', type='font/woff2', href='./assets/fonts/meow-script-latin-400-normal.woff2', crossorigin)
+  //- Fonts come from the Google Fonts CDN. Archivo is the variable version (width 62-125, weight 100-900) used across the site.
+  //- Meow Script is the splash signature; display=block avoids a flash of the fallback script face.
+  link(rel='preconnect', href='https://fonts.googleapis.com')
+  link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+  link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap')
+  link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Meow+Script&display=block')
 
   link(rel='preload', as='image', type='image/webp', href='./assets/img/portrait-cutout.webp', imagesrcset='./assets/img/portrait-cutout-sm.webp 600w, ./assets/img/portrait-cutout.webp 960w', imagesizes='(min-width: 62rem) 42vw, 92vw')
   link(rel='stylesheet', href=cssHref)

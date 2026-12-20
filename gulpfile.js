@@ -70,13 +70,6 @@ function copyStaticAssets() {
   const outputAssetPath = path.join(buildClientAssetsPath, 'img');
 
   fs.cpSync(sourceAssetPath, outputAssetPath, { force: true, recursive: true });
-
-  // Self-hosted variable fonts (Archivo, width + weight axes).
-  const sourceFontPath = path.join(__dirname, 'assets', 'fonts');
-
-  if (fs.existsSync(sourceFontPath)) {
-    fs.cpSync(sourceFontPath, path.join(buildClientAssetsPath, 'fonts'), { force: true, recursive: true });
-  }
 }
 
 /**
